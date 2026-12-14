@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — implied value of protocols that record no token</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>TOKEN&middot;RADAR</h1>
+    <p class="formula">implied value = min(if-launches cap, value model) &times; launch odds
+      &mdash; every protocol that records no token, ranked; farm verdicts priced at $7,500 / 12 weeks vs an $85/hour bar</p>
+  </div>
+  <div class="snapshot" id="snapshot-meta"></div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Headline model scores"></section>
+
+<section class="panels panels-ledger">
+  <article class="panel" id="ledger-panel"></article>
+  <article class="panel" id="integrity-panel"></article>
+</section>
+
+<section class="panels panels-models">
+  <article class="panel" id="value-panel"></article>
+  <article class="panel" id="odds-panel"></article>
+  <article class="panel" id="never-panel"></article>
+</section>
+
+<main class="board-wrap">
+  <section class="board-panel">
+    <div class="board-head">
+      <h2>BOARD &mdash; RANKED BY IMPLIED VALUE</h2>
+      <input id="search" type="search" placeholder="search protocol..." aria-label="Search protocol">
+      <select id="category-filter" aria-label="Category filter"></select>
+      <select id="verdict-filter" aria-label="Verdict filter">
+        <option value="">All verdicts</option>
+        <option value="Farm now">Farm now</option>
+        <option value="Marginal">Marginal</option>
+        <option value="Skip">Skip</option>
+      </select>
+      <span class="shown" id="shown-count"></span>
+    </div>
+    <div class="table-scroll">
+      <table id="board">
+        <thead>
+          <tr>
+            <th class="num"># (BOOTSTRAP RANGE)</th>
+            <th>PROTOCOL</th>
+            <th class="num">TVL</th>
+            <th class="num">7D</th>
+            <th class="num">AGE</th>
+            <th>LAUNCH ODDS</th>
+            <th class="num">IF LAUNCHES</th>
+            <th class="num">IMPLIED (P25&ndash;P75)</th>
+            <th>VERDICT &middot; NET/H</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="board-note">Click a row for the full build-up and its 7-step farm plan.
+      Rank ranges and implied bands are bootstrap refits of both models, not decoration.</p>
+  </section>
+  <aside class="detail-panel" id="detail-panel" aria-label="Protocol detail"></aside>
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
